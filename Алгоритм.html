@@ -1,0 +1,1932 @@
+<!DOCTYPE html><html lang="ru"><head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алгоритм формирования фирменного стиля салона красоты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f1ed;
+    --surface: #ffffff;
+    --surface-2: #ebe8e2;
+    --ink: #1a1a1a;
+    --ink-2: #2c2c2c;
+    --ink-soft: #54544f;
+    --ink-muted: #8b8a85;
+    --line: #e0ddd5;
+    --line-soft: #ecebe5;
+    --accent: #1a1a1a;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* === LAYOUT === */
+  .page { max-width: 1280px; margin: 0 auto; padding: 32px 32px 80px; }
+  .frame {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 40px 48px 64px;
+  }
+
+  /* === ХЕДЕР === */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 4px 28px;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+  .topbar .brand {
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .topbar .brand span { color: var(--ink-muted); font-weight: 400; margin-left: 8px; }
+  .topbar nav { display: flex; gap: 28px; }
+  .topbar nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .topbar nav a:hover { color: var(--ink); }
+
+  /* === HERO === */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    margin-bottom: 56px;
+    align-items: stretch;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 8px 8px;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: "";
+    width: 28px; height: 1px;
+    background: var(--ink-muted);
+  }
+  .hero h1 {
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .hero h1 .light { font-weight: 300; color: var(--ink-2); }
+  .hero p.lead {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-meta .m-num {
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .hero-meta .m-label {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  .hero-right {
+    background: var(--ink);
+    color: #f5f3ed;
+    border-radius: var(--radius-md);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 360px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(255,255,255,0.04), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 12px);
+    pointer-events: none;
+  }
+  .hero-right-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,243,237,0.55);
+    position: relative;
+  }
+  .hero-right-top .arrow {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(245,243,237,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: rgba(245,243,237,0.7);
+  }
+  .hero-right-bottom {
+    position: relative;
+  }
+  .hero-right h2 {
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+  }
+  .hero-right h2 em {
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(245,243,237,0.85);
+  }
+  .hero-right .desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(245,243,237,0.6);
+    max-width: 360px;
+  }
+
+  /* Маленькие карточки под HERO — этапы кратко */
+  .hero-tiles {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 64px;
+  }
+  .hero-tile {
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 18px 16px 20px;
+    transition: background 0.15s, transform 0.15s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    border: 1px solid transparent;
+  }
+  .hero-tile:hover { background: var(--ink); color: #f5f3ed; transform: translateY(-2px); }
+  .hero-tile:hover .ht-num { color: rgba(245,243,237,0.55); }
+  .hero-tile .ht-num {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 14px;
+    transition: color 0.15s;
+  }
+  .hero-tile .ht-name {
+    font-size: 13px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: inherit;
+  }
+
+  /* === MAIN LAYOUT: STICKY SIDE === */
+  .main {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .side {
+    position: sticky;
+    top: 24px;
+  }
+  .side-head {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .side-list { list-style: none; }
+  .side-list li {
+    position: relative;
+  }
+  .side-list a {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.35;
+    transition: color 0.15s;
+    align-items: center;
+  }
+  .side-list a:hover { color: var(--ink); }
+  .side-list a.active { color: var(--ink); font-weight: 500; }
+  .side-list .num {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+  }
+  .side-list a.active .num { color: var(--ink); }
+  .side-list a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px; height: 0;
+    background: var(--ink);
+    transition: height 0.2s;
+    margin-left: -16px;
+  }
+  .side-list a.active::after { height: 14px; }
+
+  .side-progress {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .side-progress .pl {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .side-progress .pbar {
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .side-progress .pfill {
+    height: 100%;
+    width: 0%;
+    background: var(--ink);
+    transition: width 0.2s;
+  }
+  .side-progress .pn {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* === CONTENT === */
+  .content { min-width: 0; }
+
+  .stage { margin-bottom: 96px; scroll-margin-top: 24px; }
+
+  .stage-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+  }
+  .stage-num {
+    font-size: 64px;
+    font-weight: 300;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stage-num .slash { color: var(--ink-muted); margin: 0 4px; }
+  .stage-num .total { font-size: 24px; color: var(--ink-muted); font-weight: 400; vertical-align: top; }
+  .stage-meta { padding-bottom: 8px; }
+  .stage-tag {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .stage-head h2 {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .stage-lead {
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 720px;
+  }
+
+  /* Cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  .card {
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: 24px 26px;
+    transition: background 0.18s, transform 0.18s;
+  }
+  .card:hover {
+    background: var(--ink);
+    color: #f5f3ed;
+    transform: translateY(-2px);
+  }
+  .card:hover .card-num,
+  .card:hover .card-body { color: rgba(245,243,237,0.65); }
+  .card:hover .card-title { color: #f5f3ed; }
+  .card-num {
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 18px;
+    transition: color 0.18s;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.3;
+    transition: color 0.18s;
+  }
+  .card-body {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    transition: color 0.18s;
+  }
+
+  /* Methods block */
+  .methods {
+    margin-top: 14px;
+    background: var(--ink);
+    color: #f5f3ed;
+    border-radius: var(--radius-md);
+    padding: 28px 32px;
+  }
+  .methods .m-head {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,243,237,0.55);
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .methods ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 32px;
+  }
+  .methods li {
+    font-size: 14px;
+    line-height: 1.5;
+    padding-left: 28px;
+    position: relative;
+    color: rgba(245,243,237,0.85);
+  }
+  .methods li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: rgba(245,243,237,0.4);
+  }
+
+  /* === ЭТАП 3 — НЕЙРОСЕТИ === */
+  .ai-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .ai-tab {
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .ai-tab:hover { background: var(--line-soft); color: var(--ink); }
+  .ai-tab.active {
+    background: var(--ink);
+    color: #f5f3ed;
+    border-color: var(--ink);
+  }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .ai-card {
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: 28px 30px;
+    display: none;
+    flex-direction: column;
+    min-height: 240px;
+  }
+  .ai-card.show { display: flex; }
+  .ai-card .ai-tag {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+  .ai-card .ai-name {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .ai-card .ai-desc {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: 22px;
+    flex: 1;
+  }
+  .ai-card .ai-prices {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .ai-card .ai-prices .row { display: flex; justify-content: space-between; }
+  .ai-card .ai-prices .row b { color: var(--ink); font-weight: 500; }
+
+  .budget {
+    margin-top: 24px;
+    background: var(--ink);
+    color: #f5f3ed;
+    border-radius: var(--radius-md);
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    gap: 32px;
+  }
+  .budget-h {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,243,237,0.55);
+  }
+  .budget .bcol h5 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .budget .bcol p {
+    font-size: 13px;
+    color: rgba(245,243,237,0.65);
+    line-height: 1.55;
+  }
+
+  /* === ЭТАП 4 — СТРУКТУРА ПРОМТА === */
+  .struct {
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: 32px;
+  }
+  .struct h4 {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .struct .src {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 22px;
+  }
+  .struct-chain {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .struct-step {
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 130px;
+  }
+  .struct-step.last {
+    background: var(--ink);
+    color: #f5f3ed;
+  }
+  .struct-step .sn {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+  }
+  .struct-step.last .sn { color: rgba(245,243,237,0.5); }
+  .struct-step .nm {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .struct-step.last .nm { color: #f5f3ed; }
+  .struct-step .ex {
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+    margin-top: auto;
+  }
+  .struct-step.last .ex { color: rgba(245,243,237,0.55); }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .principle {
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: 26px 28px;
+    transition: all 0.18s;
+  }
+  .principle:hover {
+    background: var(--ink);
+  }
+  .principle:hover * { color: #f5f3ed !important; }
+  .principle:hover .pn { color: rgba(245,243,237,0.4) !important; }
+  .principle .pn {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .principle .pt {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .principle .pb {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .tech-tips {
+    margin-top: 24px;
+    background: var(--ink);
+    color: #f5f3ed;
+    border-radius: var(--radius-md);
+    padding: 32px 36px;
+  }
+  .tech-tips h4 {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,243,237,0.55);
+    margin-bottom: 18px;
+  }
+  .tech-tips .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 32px;
+  }
+  .tech-tips .item b {
+    color: #f5f3ed;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  .tech-tips .item p {
+    font-size: 13px;
+    color: rgba(245,243,237,0.65);
+    line-height: 1.55;
+  }
+
+  /* === ЭТАП 5 — TEMPLATES === */
+  .tpl {
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: background 0.18s;
+  }
+  .tpl:hover { background: var(--line-soft); }
+  .tpl.open { background: var(--surface); border: 1px solid var(--line); }
+  .tpl-head {
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    gap: 24px;
+    padding: 22px 28px;
+    cursor: pointer;
+    align-items: center;
+    user-select: none;
+  }
+  .tpl-num {
+    font-size: 14px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+  }
+  .tpl.open .tpl-num { color: var(--ink); }
+  .tpl-info .tpl-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .tpl-info .tpl-purpose {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+  .tpl-toggle {
+    width: 32px; height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s;
+    background: var(--surface);
+  }
+  .tpl-toggle::before {
+    content: "";
+    width: 12px; height: 1px;
+    background: var(--ink);
+  }
+  .tpl-toggle::after {
+    content: "";
+    position: absolute;
+    width: 1px; height: 12px;
+    background: var(--ink);
+    transition: transform 0.18s;
+  }
+  .tpl.open .tpl-toggle {
+    background: var(--ink);
+  }
+  .tpl.open .tpl-toggle::before { background: #f5f3ed; }
+  .tpl.open .tpl-toggle::after { transform: scaleY(0); }
+  .tpl-body {
+    display: none;
+    padding: 0 28px 28px;
+  }
+  .tpl.open .tpl-body { display: block; }
+  .tpl-section { margin-top: 22px; }
+  .tpl-section h5 {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .prompt-box {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+    position: relative;
+    border: 1px solid var(--line);
+  }
+  .prompt-box .ph {
+    background: var(--ink);
+    color: #f5f3ed;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover {
+    background: var(--ink);
+    color: #f5f3ed;
+    border-color: var(--ink);
+  }
+  .copy-btn.copied {
+    background: var(--ink);
+    color: #f5f3ed;
+    border-color: var(--ink);
+  }
+
+  .hints {
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+  }
+  .hints ul { list-style: none; display: grid; gap: 8px; }
+  .hints li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    padding-left: 22px;
+    position: relative;
+  }
+  .hints li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--ink);
+  }
+  .hints li b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* === ЭТАП 6 — FIXES + CHECKLIST === */
+  .fixes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .fix {
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: 22px 24px;
+  }
+  .fix-prob {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fix-prob::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--ink);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .fix-sol {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .fix-sol code {
+    display: block;
+    margin-top: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .formula {
+    background: var(--ink);
+    color: #f5f3ed;
+    border-radius: var(--radius-md);
+    padding: 32px 36px;
+    margin-top: 8px;
+  }
+  .formula .fh {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,243,237,0.55);
+    margin-bottom: 14px;
+  }
+  .formula p {
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .formula .ph {
+    background: rgba(245,243,237,0.15);
+    color: #f5f3ed;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 15px;
+  }
+
+  .checklist {
+    margin-top: 24px;
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: 28px 32px;
+  }
+  .checklist h4 {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+  .checklist ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 32px;
+  }
+  .checklist li {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    padding-left: 28px;
+    position: relative;
+  }
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .checklist li::after {
+    content: "";
+    position: absolute;
+    left: 4px; top: 8px;
+    width: 8px; height: 4px;
+    border-left: 1.5px solid #f5f3ed;
+    border-bottom: 1.5px solid #f5f3ed;
+    transform: rotate(-45deg);
+  }
+
+  /* Section subtitle */
+  .sub-h {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 32px 0 6px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .sub-p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+
+  /* === ИТОГ === */
+  .final {
+    background: var(--ink);
+    color: #f5f3ed;
+    border-radius: var(--radius-lg);
+    padding: 64px 72px;
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: end;
+    position: relative;
+    overflow: hidden;
+  }
+  .final::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 14px);
+    pointer-events: none;
+  }
+  .final-l { position: relative; }
+  .final .ftag {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,243,237,0.5);
+    margin-bottom: 24px;
+  }
+  .final h3 {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+  }
+  .final h3 em { font-style: italic; font-weight: 300; }
+  .final p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(245,243,237,0.7);
+    max-width: 480px;
+  }
+  .final-r {
+    position: relative;
+    display: grid;
+    gap: 14px;
+  }
+  .final-r .it {
+    border-top: 1px solid rgba(245,243,237,0.15);
+    padding-top: 14px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .final-r .it .n {
+    font-size: 11px;
+    color: rgba(245,243,237,0.4);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.05em;
+  }
+  .final-r .it .t {
+    font-size: 14px;
+    color: rgba(245,243,237,0.9);
+    line-height: 1.4;
+  }
+
+  /* === ФУТЕР === */
+  .footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+  .footer .b {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-tiles { grid-template-columns: repeat(4, 1fr); }
+    .main { grid-template-columns: 1fr; }
+    .side { position: static; margin-bottom: 32px; }
+    .side-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+  }
+  @media (max-width: 800px) {
+    .page { padding: 16px; }
+    .frame { padding: 24px 20px 40px; }
+    .hero h1 { font-size: 44px; }
+    .hero-tiles { grid-template-columns: repeat(2, 1fr); }
+    .grid-3, .grid-2, .grid-6, .principles, .ai-grid, .fixes { grid-template-columns: 1fr; }
+    .struct-chain { grid-template-columns: repeat(2, 1fr); }
+    .stage-head { grid-template-columns: 1fr; gap: 12px; }
+    .stage-num { font-size: 48px; }
+    .stage-head h2 { font-size: 28px; }
+    .checklist ul, .methods ul, .tech-tips .grid { grid-template-columns: 1fr; }
+    .budget { grid-template-columns: 1fr; }
+    .final { padding: 32px 24px; grid-template-columns: 1fr; gap: 24px; }
+    .final h3 { font-size: 32px; }
+    .footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body style="font-size: 15px;">
+
+<div class="page">
+<div class="frame">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">Алгоритм<span>методическое руководство</span></div>
+    <nav style="height: 20px; width: 375px; line-height: 1.55; text-align: center; font-weight: 400; gap: 32px; justify-content: flex-start">
+      <a href="#s1">Этапы</a>
+      <a href="#s3">Нейросети</a>
+      <a href="#s5">Шаблоны</a>
+      <a href="#final">Итог</a>
+    </nav>
+    <div>2026</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left" style="color: rgb(26, 26, 26)">
+      <div>
+        <div class="hero-eyebrow">Методика / 7 этапов</div>
+        <h1 style="width: 597px">Алгоритм создания
+фирменного стиля
+стиля салона красоты</h1>
+        <p class="lead">Пошаговое руководство по созданию визуальной идентичности с применением нейросетевых методов генерации изображений.</p>
+      </div>
+      <div class="hero-meta">
+        <div><div class="m-num">07</div><div class="m-label">этапов алгоритма от анализа до системы</div></div>
+        <div><div class="m-num">12</div><div class="m-label">готовых шаблонов промтов 
+с примерами</div></div>
+        <div><div class="m-num">06</div><div class="m-label">нейросетей с актуальными тарифами</div></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-right-top">
+        <span style="width: 188px">ОТ АНАЛИЗА ДО СИСТЕМЫ</span>
+        <div class="arrow">↗</div>
+      </div>
+      <div class="hero-right-bottom">
+        <h2>От задачи —<br>к воспроизводимой<br><em>визуальной системе</em></h2>
+        <div class="desc">Правила, по которым кадры создаются<br>стабильно и качественно.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TILES -->
+  <nav class="hero-tiles" aria-label="Этапы">
+    <a class="hero-tile" href="#s1"><div class="ht-num">01</div><div class="ht-name">Аналитическая подготовка</div></a>
+    <a class="hero-tile" href="#s2"><div class="ht-num">02</div><div class="ht-name">Концептуальная основа</div></a>
+    <a class="hero-tile" href="#s3"><div class="ht-num">03</div><div class="ht-name">Выбор нейросетей</div></a>
+    <a class="hero-tile" href="#s4"><div class="ht-num">04</div><div class="ht-name">Структура промта</div></a>
+    <a class="hero-tile" href="#s5"><div class="ht-num">05</div><div class="ht-name">12 шаблонов промтов</div></a>
+    <a class="hero-tile" href="#s6"><div class="ht-num">06</div><div class="ht-name">Генерация 
+и доработка</div></a>
+    <a class="hero-tile" href="#s7"><div class="ht-num">07</div><div class="ht-name">Построение системы</div></a>
+  </nav>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- STICKY SIDE -->
+    <aside class="side">
+      <div class="side-head">Содержание</div>
+      <ul class="side-list" id="sideList">
+        <li><a href="#s1" data-target="s1" class=""><span class="num">01</span><span>Аналитическая подготовка</span></a></li>
+        <li><a href="#s2" data-target="s2" class=""><span class="num">02</span><span>Концептуальная основа</span></a></li>
+        <li><a href="#s3" data-target="s3" class="active"><span class="num">03</span><span>Выбор нейросети</span></a></li>
+        <li><a href="#s4" data-target="s4" class=""><span class="num">04</span><span>Структура промта</span></a></li>
+        <li><a href="#s5" data-target="s5" class=""><span class="num">05</span><span>Шаблоны промтов</span></a></li>
+        <li><a href="#s6" data-target="s6"><span class="num">06</span><span>Генерация и доработка</span></a></li>
+        <li><a href="#s7" data-target="s7"><span class="num">07</span><span>Построение системы</span></a></li>
+      </ul>
+      <div class="side-progress">
+        <div class="pl">Прогресс</div>
+        <div class="pbar"><div class="pfill" id="pfill" style="width: 42.8571%;"></div></div>
+        <div class="pn" id="pn">Этап 03 / 07</div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ===== ЭТАП 1 ===== -->
+      <section class="stage" id="s1" data-screen-label="01 Аналитическая подготовка">
+        <div class="stage-head">
+          <div class="stage-num">01<span class="slash">/</span><span class="total">07</span></div>
+          <div class="stage-meta">
+            <div class="stage-tag">Этап первый</div>
+            <h2>Аналитическая подготовка</h2>
+            <p class="stage-lead">Фиксируется задача проекта, описывается салон как бренд, изучается аудитория 
+и оценивается визуальное окружение, в котором салону предстоит работать.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card"><div class="card-num">1.1</div><div class="card-title">Постановка задачи</div><div class="card-body" style="font-family: Inter; font-weight: 400">Зачем создается визуал, какую проблему решает: отсутствие цельного образа, слабое отличие от конкурентов, устаревший стиль </div></div>
+          <div class="card"><div class="card-num">1.2</div><div class="card-title">Описание салона</div><div class="card-body">Специализация, перечень услуг, ценовой сегмент, формат сервиса, желаемый статус, характер общения с клиентом.</div></div>
+          <div class="card"><div class="card-num">1.3</div><div class="card-title">Анализ аудитории</div><div class="card-body">Демография, психография, поведение, отношение к уходу, ожидания от атмосферы, восприятие премиальности.</div></div>
+        </div>
+
+        <div class="methods">
+          <div class="m-head"><span>Методы сбора данных об аудитории</span><span>06 методов</span></div>
+          <ul>
+            <li>Анкетный опрос – общие закономерности предпочтений и факторов выбора</li>
+            <li>Интервью – глубинное понимание мотивации 
+и языка клиентов</li>
+            <li>Семантический дифференциал – оценка восприятия по шкалам с противоположными характеристиками</li>
+            <li>Метод ассоциативного ряда – выявление ассоциаций, образов и ощущений, которые вызывает визуал</li>
+            <li>Парные сравнения – выбор между двумя близкими решениями</li>
+            <li>Контент-анализ отзывов – реальные формулировки клиентов</li>
+          </ul>
+        </div>
+
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="card"><div class="card-num">1.4</div><div class="card-title">Сегментация аудитории</div><div class="card-body">Деление по возрасту, мотивам выбора, эстетическим требованиям, ориентации 
+на комфорт, статус или доступность.</div></div>
+          <div class="card"><div class="card-num">1.5</div><div class="card-title">Анализ конкурентов</div><div class="card-body">Цветовые схемы, типовые композиции, шаблонные приёмы и устаревшие визуальные коды – для отстройки.</div></div>
+          <div class="card"><div class="card-num">1.6</div><div class="card-title">Итог этапа</div><div class="card-body">Проектная база: что должен выражать бренд, для кого работает, чем должен отличаться, какие визуальные направления уместны.</div></div>
+        </div>
+      </section>
+
+      <!-- ===== ЭТАП 2 ===== -->
+      <section class="stage" id="s2" data-screen-label="02 Концептуальная основа">
+        <div class="stage-head">
+          <div class="stage-num">02<span class="slash">/</span><span class="total">07</span></div>
+          <div class="stage-meta">
+            <div class="stage-tag">Этап второй</div>
+            <h2>Формирование 
+концептуальной основы</h2>
+            <p class="stage-lead">Результаты анализа превращаются в смысловую систему бренда: кто мы, для кого мы, чем отличаемся и как это должно ощущаться во всех точках контакта – от интерьера 
+и команды до контента и сервиса.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card"><div class="card-num">2.1</div><div class="card-title">Смысловые характеристики и тон</div><div class="card-body">Выделяются 3–5 главных признаков бренда. Это слова, по которым дальше будет проверяться весь визуал, контент, интерьер и подача.</div></div>
+          <div class="card"><div class="card-num">2.2</div><div class="card-title">Концептуальная формула</div><div class="card-body">Коротко формулируется главная идея салона. Это должна быть не красивая фраза “для презентации”, 
+а простое объяснение: кто мы и почему нас нельзя спутать с обычным салоном.</div></div>
+          <div class="card"><div class="card-num">2.3</div><div class="card-title">Понимание своей аудитории</div><div class="card-body">Ориентиры по фону, свету, цвету, позе, предметам, текстурам, одежде, аксессуарам, композиции.</div></div>
+          <div class="card"><div class="card-num">2.4</div><div class="card-title">Мудборд и его очистка</div><div class="card-body">Референсы собираются в единую подборку. Из мудборда исключаются случайные и стилистически чуждые изображения.</div></div>
+          <div class="card"><div class="card-num">2.5</div><div class="card-title">Визуальный словарь</div><div class="card-body">Набор слов и признаков для текстовых запросов: матовый фон, мягкий боковой свет, тёплый бежевый, стеклянный блеск, плёночное зерно.</div></div>
+          <div class="card"><div class="card-num">2.6</div><div class="card-title">Готовность к нейросетям</div><div class="card-body">Все ориентиры зафиксированы, можно переходить к выбору инструмента генерации.</div></div>
+        </div>
+      </section>
+
+      <!-- ===== ЭТАП 3 ===== -->
+      <section class="stage" id="s3" data-screen-label="03 Выбор нейросетевого инструмента">
+        <div class="stage-head">
+          <div class="stage-num">03<span class="slash">/</span><span class="total">07</span></div>
+          <div class="stage-meta">
+            <div class="stage-tag">Этап третий</div>
+            <h2>Выбор нейросетевого инструмента</h2>
+            <p class="stage-lead">Шесть инструментов под разные задачи. Цены актуальны на 2026 год и могут изменяться — перед использованием рекомендуется проверять актуальные тарифы на сайтах разработчиков.</p>
+          </div>
+        </div>
+
+        <div class="ai-tabs" id="aiTabs">
+          <button class="ai-tab active" data-filter="all">Все 06</button>
+          <button class="ai-tab" data-filter="dialog">Диалоговое редактирование</button>
+          <button class="ai-tab" data-filter="portraits">Портреты и сцены</button>
+          <button class="ai-tab" data-filter="art">Художественная подача</button>
+          <button class="ai-tab" data-filter="struct">Структурная композиция</button>
+          <button class="ai-tab" data-filter="control">Контроль композиции</button>
+          <button class="ai-tab" data-filter="atmos">Атмосферные кадры</button>
+        </div>
+
+        <div class="ai-grid" id="aiGrid">
+          <article class="ai-card show" data-cat="dialog">
+            <div class="ai-tag">Диалоговое редактирование</div>
+            <div class="ai-name">ChatGPT (GPT Image)</div>
+            <div class="ai-desc">Удобный диалоговый формат, точная доработка через текстовые правки, пошаговое редактирование уже созданного изображения с сохранением деталей. Лучший выбор для итеративной работы над одним кадром.</div>
+            <div class="ai-prices">
+              <div class="row"><span>Бесплатно</span><b>2–3 в сутки</b></div>
+              <div class="row"><span>Plus</span><b>$ 20 / мес</b></div>
+            </div>
+          </article>
+
+          <article class="ai-card show" data-cat="portraits">
+            <div class="ai-tag">Портреты и сцены</div>
+            <div class="ai-name">Gemini (Nano Banana)</div>
+            <div class="ai-desc">Сильная работа с людьми и предметными сценами, объединение нескольких исходных изображений в один результат, поэтапное изменение окружения. Подходит для серий согласованных кадров.</div>
+            <div class="ai-prices">
+              <div class="row"><span>Бесплатно</span><b>2–3 в сутки</b></div>
+              <div class="row"><span>Google AI Pro</span><b>$ 19,99 / мес</b></div>
+            </div>
+          </article>
+
+          <article class="ai-card show" data-cat="art">
+            <div class="ai-tag">Художественная подача</div>
+            <div class="ai-name">Midjourney</div>
+            <div class="ai-desc">Самая высокая художественная выразительность, кинематографичный свет, атмосферность, премиальная подача. Лучший результат для модной и постановочной фотографии. Требует более точных промтов.</div>
+            <div class="ai-prices">
+              <div class="row"><span>Basic</span><b>$ 10 / мес</b></div>
+              <div class="row"><span>Standard</span><b>$ 30 / мес</b></div>
+            </div>
+          </article>
+
+          <article class="ai-card show" data-cat="struct">
+            <div class="ai-tag">Структурная композиция</div>
+            <div class="ai-name">Recraft</div>
+            <div class="ai-desc">Высокая структурная дисциплина, точная стилевая управляемость, удобен для предметных композиций и фирменных визуалов с одним продуктом. Подходит для карточек услуг.</div>
+            <div class="ai-prices">
+              <div class="row"><span>Бесплатно</span><b>30–50 кредитов / день</b></div>
+              <div class="row"><span>Pro</span><b>$ 25 / мес</b></div>
+            </div>
+          </article>
+
+          <article class="ai-card show" data-cat="control">
+            <div class="ai-tag">Контроль композиции</div>
+            <div class="ai-name">Adobe Firefly</div>
+            <div class="ai-desc">Контролируемая работа со структурой кадра, точное сопоставление композиции с референсом, локальное добавление и удаление элементов, юридическая чистота для коммерческого использования.</div>
+            <div class="ai-prices">
+              <div class="row"><span>Бесплатно</span><b>до 25 кредитов / мес</b></div>
+              <div class="row"><span>Standard</span><b>$ 9,99 / мес</b></div>
+              <div class="row"><span>Pro</span><b>$ 29,99 / мес</b></div>
+            </div>
+          </article>
+
+          <article class="ai-card show" data-cat="atmos">
+            <div class="ai-tag">Атмосферные кадры</div>
+            <div class="ai-name">Ideogram</div>
+            <div class="ai-desc">Сильная работа с реалистичной атмосферой и мягким светом. Для чистых фотовизуалов работает корректно, хотя главная функция — точная типографика, которая в данной задаче не используется.</div>
+            <div class="ai-prices">
+              <div class="row"><span>Бесплатно</span><b>10 кредитов / неделю</b></div>
+              <div class="row"><span>Plus</span><b>$ 15 / мес</b></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="budget">
+          <div class="budget-h">Рекомендация<br>по бюджету</div>
+          <div class="bcol">
+            <h5>Минимальный</h5>
+            <p>Комбинация бесплатных тарифов Adobe Firefly, Ideogram и Gemini. Каждая нейросеть даёт ограниченное число генераций, но при их объединении можно получить полноценный набор материалов без затрат.</p>
+          </div>
+          <div class="bcol">
+            <h5>Оптимальный</h5>
+            <p>ChatGPT Plus за $ 20 в месяц или Midjourney Standard за $ 30 в месяц. Одной подписки достаточно для разработки полноценного визуального пакета салона.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ЭТАП 4 ===== -->
+      <section class="stage" id="s4" data-screen-label="04 Структура и принципы промта">
+        <div class="stage-head">
+          <div class="stage-num">04<span class="slash">/</span><span class="total">07</span></div>
+          <div class="stage-meta">
+            <div class="stage-tag">Этап четвёртый</div>
+            <h2>Структура и принципы промта</h2>
+            <p class="stage-lead">От качества промта напрямую зависит то, насколько изображение будет соответствовать задаче. Структура построена на основе официальных рекомендаций OpenAI Cookbook, Google Vertex AI и Leonardo.AI.</p>
+          </div>
+        </div>
+
+        <div class="struct" style="height: 447px;">
+          <h4>Универсальная структура фотореалистичного промта</h4>
+          <div class="src" style="">Источники: OpenAI Cookbook (gpt-image-2 prompting guide), Google Vertex AI Imagen Documentation, Leonardo.AI Effective Prompts Guide</div>
+          <div class="struct-chain">
+            <div class="struct-step" style="padding: 16px 14px; border-width: 0px; border-style: solid; flex-direction: column;"><div class="sn" style="">01</div><div class="nm" style="">Тип изображения</div><div class="ex">photorealistic, professional photography</div></div>
+            <div class="struct-step" style="width: 187.5px"><div class="sn">02</div><div class="nm">Субъект</div><div class="ex">конкретный возраст, внешность, поза, одежда</div></div>
+            <div class="struct-step" style="width: 187.5px"><div class="sn" style="">03</div><div class="nm" style="">Сцена и фон</div><div class="ex">локация, окружение, действие</div></div>
+            <div class="struct-step" style="width: 187.5px"><div class="sn" style="">04</div><div class="nm">Композиция и ракурс</div><div class="ex">кадрирование, угол съёмки, акцент</div></div>
+            <div class="struct-step" style="width: 187.5px"><div class="sn" style="">05</div><div class="nm">Освещение</div><div class="ex">тип, направление, характер</div></div>
+            <div class="struct-step" style="width: 187.5px"><div class="sn">06</div><div class="nm">Камера и техника</div><div class="ex">объектив, диафрагма, глубина резкости</div></div>
+            <div class="struct-step" style="width: 187.5px; flex-direction: column; align-items: stretch; gap: 8px"><div class="sn" style="">07</div><div class="nm" style="">Атмосфера и палитра</div><div class="ex">настроение, цвета, тональность</div></div>
+            <div class="struct-step last" style="width: 187.5px; padding: 16px 14px; opacity: 1.74; text-align: left; font-weight: 500"><div class="sn" style="text-align: left; font-weight: 500;">08</div><div class="nm" style="text-align: left; font-weight: 500;">Ограничения</div><div class="ex" style="text-align: left; font-weight: 500;">что исключить из кадра</div></div>
+          </div>
+        </div>
+
+        <div class="sub-h">Принципы качественного промта</div>
+        <div class="sub-p">Сводные рекомендации из руководств OpenAI, Google и Leonardo.AI.</div>
+
+        <div class="principles">
+          <div class="principle"><div class="pn">Принцип 01</div><div class="pt">Конкретность</div><div class="pb">«25-летняя женщина в красном пальто» побеждает «женщину в красном». Указывайте материалы, формы, текстуры, конкретный возраст и состояние. Размытое описание даёт размытый результат.</div></div>
+          <div class="principle"><div class="pn">Принцип 02</div><div class="pt">Структура и порядок</div><div class="pb">Пишите в едином порядке: фон/сцена → субъект → детали → ограничения. Указывайте назначение кадра (реклама, обложка, пост) — это задаёт уровень полировки.</div></div>
+          <div class="principle"><div class="pn">Принцип 03</div><div class="pt">Описание вместо отрицания</div><div class="pb">Вместо «комната без мебели» лучше «пустая комната». Модели лучше понимают, что вещи есть, чем что их нет. Описывайте желаемое состояние, а не отсутствие нежелательного.</div></div>
+          <div class="principle"><div class="pn">Принцип 04</div><div class="pt">Триггеры реализма</div><div class="pb">Слова «photorealistic», «real photograph», «taken on a real camera», «professional photography» включают режим фотореализма модели. Добавляйте указания на камеру и объектив.</div></div>
+          <div class="principle"><div class="pn">Принцип 05</div><div class="pt">Плотность важнее длины</div><div class="pb">Хорошо структурированный промт из 20 слов часто превосходит размытое описание из 100 слов. Каждое слово должно нести смысл. Оптимальный диапазон — 15–50 слов.</div></div>
+          <div class="principle"><div class="pn">Принцип 06</div><div class="pt">Точные негативы</div><div class="pb">Размытые исключения вроде «плохое качество» неэффективны. Используйте конкретные термины: «лишние пальцы», «размытое лицо», «низкое разрешение», «водяной знак».</div></div>
+          <div class="principle"><div class="pn">Принцип 07</div><div class="pt">Без противоречий</div><div class="pb">«Фотореалистичный мультфильм» или «минималистичный с обилием деталей» создают конфликт. Модель пытается удовлетворить оба требования и не выполняет ни одно.</div></div>
+          <div class="principle"><div class="pn">Принцип 08</div><div class="pt">Один акцент</div><div class="pb">В кадре должен быть один главный объект, на который работает всё остальное. Если перечисляется десять равнозначных элементов, нейросеть распределяет внимание поровну и теряет выразительность.</div></div>
+          <div class="principle"><div class="pn">Принцип 09</div><div class="pt">Малые итерации</div><div class="pb">Меняйте по одному параметру за раз. Чётко разделяйте, что должно измениться, а что должно остаться неизменным. Повторяйте инварианты в каждой итерации, чтобы избежать дрейфа.</div></div>
+        </div>
+
+        <div class="tech-tips">
+          <h4>Технические подсказки для бьюти-фотографии</h4>
+          <div class="grid">
+            <div class="item"><b>Кожа</b><p>«natural skin texture, visible pores, soft natural highlights» — без этого модели делают кожу пластиковой.</p></div>
+            <div class="item"><b>Свет</b><p>«soft diffused studio lighting» и «soft window light». Указывайте источник, направление и характер.</p></div>
+            <div class="item"><b>Камера</b><p>«shot on 85mm lens, f/2.0, shallow depth of field» добавляют профессиональный вид.</p></div>
+            <div class="item"><b>Цвет</b><p>«warm muted color grading, subtle film grain» создают киношное настроение, характерное для рекламной съёмки.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ЭТАП 5 ===== -->
+      <section class="stage" id="s5" data-screen-label="05 Двенадцать шаблонов промтов">
+        <div class="stage-head">
+          <div class="stage-num">05<span class="slash">/</span><span class="total">07</span></div>
+          <div class="stage-meta">
+            <div class="stage-tag">Этап пятый</div>
+            <h2>Двенадцать шаблонов промтов</h2>
+            <p class="stage-lead">Готовые шаблоны для типовых задач визуального оформления салона красоты. Поля в скобках заполняются под конкретный салон. Нажмите на шаблон, чтобы развернуть. Кнопка «Копировать» рядом с каждым промтом копирует текст в буфер обмена.</p>
+          </div>
+        </div>
+
+        <div id="templates"><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">01</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Крупный бьюти-портрет с акцентом на кожу и взгляд</div>
+          <div class="tpl-purpose">Главное фото на сайте, обложка профиля, рекламный баннер услуг ухода за лицом</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="0" data-type="structure">Копировать</button>
+            <div>Фотореалистичный бьюти-портрет высокого уровня, крупный план лица женщины <span class="ph">[возраст]</span>, <span class="ph">[тип внешности]</span>, <span class="ph">[выражение лица]</span>, натуральная кожа с мягкой текстурой и видимыми порами, минимальный макияж, <span class="ph">[описание губ]</span>, <span class="ph">[описание бровей]</span>, волосы <span class="ph">[цвет и укладка]</span>. Фон <span class="ph">[цвет и характер фона]</span>. Мягкий рассеянный студийный свет, источник света <span class="ph">[направление]</span>, плавные тени, без жёстких пересветов. Палитра <span class="ph">[перечисление цветов]</span>. Снято на объектив 85 мм, f/2.0, малая глубина резкости, фокус на глазах, тёплая приглушённая цветокоррекция, деликатное плёночное зерно. Композиция минималистичная, один главный акцент. Без пластиковой гладкости кожи, без агрессивной ретуши, без визуального шума.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[возраст]</b> — конкретно: «27 лет», «32 года». Не использовать диапазоны</li><li><b>[тип внешности]</b> — «славянский тип», «европейский тип», «мягкие черты лица»</li><li><b>[выражение лица]</b> — «спокойное нейтральное выражение», «лёгкая полуулыбка»</li><li><b>[описание губ]</b> — «губы естественного оттенка с лёгким блеском»</li><li><b>[направление света]</b> — «слева», «справа», «сверху под лёгким углом»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="0" data-type="example">Копировать</button>
+            <div>Фотореалистичный бьюти-портрет высокого уровня, крупный план лица женщины 32 лет, славянский тип, спокойное нейтральное выражение, натуральная кожа с мягкой текстурой и видимыми порами, минимальный макияж, губы естественного бежево-розового оттенка, естественные брови средней плотности, волосы тёмно-русые, гладкая укладка с лёгким объёмом у корней. Фон матовый тёплый кремовый, без предметов. Мягкий рассеянный студийный свет, источник света слева, плавные тени, без жёстких пересветов. Палитра тёплая бежево-коричневая, акцент золотисто-бронзовый. Снято на объектив 85 мм, f/2.0, малая глубина резкости, фокус на глазах, тёплая приглушённая цветокоррекция, деликатное плёночное зерно. Композиция минималистичная, один главный акцент. Без пластиковой гладкости кожи, без агрессивной ретуши, без визуального шума.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">02</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Кадр с акцентом на руки и украшение</div>
+          <div class="tpl-purpose">Реклама маникюра, рекламные карточки ногтевого сервиса, иллюстрация ухоженности</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="1" data-type="structure">Копировать</button>
+            <div>Фотореалистичный рекламный кадр для салона красоты, плотный кроп на кисти рук и <span class="ph">[часть лица или тела рядом]</span>, одна рука <span class="ph">[конкретное действие]</span>, вторая <span class="ph">[конкретное действие]</span>, акцент на <span class="ph">[конкретные детали — ногти, кольцо, текстура кожи]</span>. Натуральные ногти <span class="ph">[цвет и форма]</span>, кожа рук естественная, спокойный жест без преувеличения. Фон <span class="ph">[цвет и характер]</span>. Мягкий боковой свет, плавные тени, тёплая палитра в <span class="ph">[конкретные оттенки]</span>. Снято на объектив 85 мм, f/2.8, малая глубина резкости, фокус на руках, деликатное плёночное зерно. Композиция собранная, один главный акцент. Без неестественной анатомии рук, пять пальцев на каждой кисти, без визуального шума, без театрального света.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[часть лица или тела рядом]</b> — «нижняя часть лица», «линия челюсти», «шея и ключица»</li><li><b>[конкретное действие]</b> — «мягко касается щеки кончиками пальцев», «лежит на коленях ладонью вверх»</li><li><b>[конкретные детали]</b> — «изящные пальцы и крупное золотое кольцо», «аккуратные ногти длиной до подушечки»</li><li><b>[цвет и форма ногтей]</b> — «бежевый френч», «нюдовое матовое покрытие миндалевидной формы», «глубокий бордовый овальной формы»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="1" data-type="example">Копировать</button>
+            <div>Фотореалистичный рекламный кадр для салона красоты, плотный кроп на кисти рук и линию челюсти, одна рука мягко касается щеки кончиками пальцев, вторая лежит на плече, акцент на изящных пальцах и одном тонком золотом кольце. Натуральные ногти, нюдовое матовое покрытие миндалевидной формы, кожа рук естественная, спокойный жест без преувеличения. Фон матовый тёплый кремовый, без предметов. Мягкий боковой свет слева, плавные тени, тёплая палитра в бежевых и кремовых оттенках. Снято на объектив 85 мм, f/2.8, малая глубина резкости, фокус на руках, деликатное плёночное зерно. Композиция собранная, один главный акцент. Без неестественной анатомии рук, пять пальцев на каждой кисти, без визуального шума, без театрального света.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">03</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Кадр с акцентом на волосы</div>
+          <div class="tpl-purpose">Реклама стрижки, окрашивания и ухода за волосами, главная услуга парикмахерского зала</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="2" data-type="structure">Копировать</button>
+            <div>Фотореалистичная рекламная фотография волос для салона красоты, <span class="ph">[ракурс]</span>, женщина <span class="ph">[возраст]</span> с <span class="ph">[тип, длина и цвет волос]</span>, волосы <span class="ph">[укладка]</span>, акцент на <span class="ph">[блеск, текстура, плотность волос]</span>. Одежда <span class="ph">[конкретное описание]</span>. Фон <span class="ph">[цвет и характер]</span>. Мягкий студийный свет, <span class="ph">[направление]</span>, подчёркивает естественный блеск волос, плавные тени, без агрессивных бликов. Палитра <span class="ph">[перечисление цветов]</span>. Снято на объектив 85 мм, f/2.8, малая глубина резкости, фокус на волосах, тёплая приглушённая цветокоррекция, деликатное плёночное зерно. Композиция чистая, спокойная, дорогая атмосфера. Без перегруженности, без лишних аксессуаров, без визуального шума.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[ракурс]</b> — «вид со спины», «в три четверти», «профильный»</li><li><b>[тип, длина и цвет волос]</b> — «густые прямые каштановые волосы до середины спины», «волнистые светло-русые волосы до плеч»</li><li><b>[укладка]</b> — «собраны в низкий мягкий узел», «свободно лежат по спине»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="2" data-type="example">Копировать</button>
+            <div>Фотореалистичная рекламная фотография волос для салона красоты, вид со спины, женщина 30 лет с густыми гладкими каштановыми волосами до середины спины, волосы свободно лежат по спине ровными прядями, акцент на блеске, плотности и ухоженной текстуре волос. Одежда — тёмно-коричневая трикотажная водолазка с открытой спиной. Фон матовый тёплый кремовый. Мягкий студийный свет сверху и слева, подчёркивает естественный блеск волос, плавные тени, без агрессивных бликов. Палитра тёплая коричнево-бежевая. Снято на объектив 85 мм, f/2.8, малая глубина резкости, фокус на волосах, тёплая приглушённая цветокоррекция, деликатное плёночное зерно. Композиция чистая, спокойная, дорогая атмосфера. Без перегруженности, без лишних аксессуаров, без визуального шума.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">04</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Полнофигурный портрет в светлом интерьере</div>
+          <div class="tpl-purpose">Имиджевая фотография для главной страницы сайта, рекламная сцена для социальных сетей</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="3" data-type="structure">Копировать</button>
+            <div>Фотореалистичная модная рекламная фотография, женщина <span class="ph">[возраст]</span>, <span class="ph">[тип внешности]</span>, <span class="ph">[конкретная поза]</span>, в <span class="ph">[описание одежды и обуви]</span>, волосы <span class="ph">[укладка]</span>. Локация: <span class="ph">[описание интерьера]</span>. В кадре много воздуха и свободного пространства. Мягкий <span class="ph">[тип света]</span>, <span class="ph">[направление]</span>, деликатные тени. Палитра <span class="ph">[перечисление цветов]</span>. Снято на объектив 50 мм, f/2.8, средняя глубина резкости, фокус на фигуре, натуральная кожа с мягкой текстурой, тёплая приглушённая цветокоррекция, лёгкое плёночное зерно. Композиция чистая, минималистичная, премиальная подача. Без перегруженного интерьера, без случайной декоративности, без агрессивной стилизации.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[конкретная поза]</b> — «стоит вполоборота, опираясь рукой на подоконник», «сидит на низком кресле, скрестив ноги»</li><li><b>[описание интерьера]</b> — «светлое минималистичное пространство с белыми стенами, деревянным полом и одним креслом из ротанга»</li><li><b>[тип света]</b> — «естественный свет из большого окна», «мягкий рассеянный студийный свет»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="3" data-type="example">Копировать</button>
+            <div>Фотореалистичная модная рекламная фотография, женщина 29 лет, мягкие черты лица, стоит вполоборота, опираясь рукой на спинку светлого кресла, в свободном кремовом трикотажном платье длиной до середины икры, на ногах бежевые туфли на низком каблуке, волосы тёмно-русые, собраны в низкий мягкий пучок. Локация: светлое минималистичное пространство с тёплыми бежевыми стенами, деревянным полом и одним креслом тёплого коричневого цвета. В кадре много воздуха и свободного пространства. Мягкий естественный свет из большого окна слева, деликатные тени на полу. Палитра тёплая бежево-коричневая, акцент золотисто-бронзовый. Снято на объектив 50 мм, f/2.8, средняя глубина резкости, фокус на фигуре, натуральная кожа с мягкой текстурой, тёплая приглушённая цветокоррекция, лёгкое плёночное зерно. Композиция чистая, минималистичная, премиальная подача. Без перегруженного интерьера, без случайной декоративности, без агрессивной стилизации.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">05</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Постановочный кадр с креслом или мебелью</div>
+          <div class="tpl-purpose">Имиджевая съёмка с акцентом на атмосферу салона, кадр с интерьером для рекламы</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="4" data-type="structure">Копировать</button>
+            <div>Фотореалистичная рекламная сцена для салона красоты, женщина <span class="ph">[возраст]</span> в <span class="ph">[описание образа]</span> <span class="ph">[конкретная поза]</span> на <span class="ph">[описание мебели]</span>. Пространство <span class="ph">[описание интерьера]</span>, акцент на <span class="ph">[главный визуальный элемент]</span>. Мягкий естественный свет <span class="ph">[направление]</span>, чистые длинные тени. Нейтральная сдержанная палитра, <span class="ph">[конкретные цвета]</span>. Композиция минималистичная и собранная, кадр широкий, но с сохранением акцента на фигуре. Натуральная кожа, тёплая приглушённая цветокоррекция, плёночное зерно, снято на объектив 35 мм, f/2.8. Без лишнего реквизита, без визуального шума, без резкой контрастности.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[описание образа]</b> — «кремовом шёлковом халате до колена», «тёмно-коричневом трикотажном платье»</li><li><b>[конкретная поза]</b> — «сидит, скрестив ноги», «полулежит, опираясь на локоть»</li><li><b>[главный визуальный элемент]</b> — «контраст между светлой одеждой и тёмной мебелью», «длинные тёмные волосы и линия плеча»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="4" data-type="example">Копировать</button>
+            <div>Фотореалистичная рекламная сцена для салона красоты, женщина 31 года в кремовом шёлковом халате до колена сидит на крупном винтажном кресле тёплого коричневого оттенка, скрестив ноги. Пространство светлое и почти пустое, с тёплыми бежевыми стенами и деревянным полом, акцент на спокойной пластике тела, длинных тёмных волосах и контрасте между светлой одеждой и тёмной мебелью. Мягкий естественный свет из окна слева, чистые длинные тени на полу. Нейтральная сдержанная палитра, тёплые бежевые, кремовые и коричневые оттенки. Композиция минималистичная и собранная, кадр широкий, но с сохранением акцента на фигуре. Натуральная кожа, тёплая приглушённая цветокоррекция, плёночное зерно, снято на объектив 35 мм, f/2.8. Без лишнего реквизита, без визуального шума, без резкой контрастности.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">06</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Кадр с акцентом на шею, плечо и ткань</div>
+          <div class="tpl-purpose">Иллюстрация деликатных услуг ухода (массаж, спа, косметология шеи и зоны декольте)</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="5" data-type="structure">Копировать</button>
+            <div>Фотореалистичный бьюти-кадр, плотный кроп на шею, ключицу и плечо женщины <span class="ph">[возраст]</span>. <span class="ph">[Описание ткани одежды и её положения]</span>. Кожа <span class="ph">[тон и характер]</span>, мягкие световые переходы. Фон <span class="ph">[цвет и характер]</span>. Ощущение тактильности и деликатного ухода. Мягкий направленный свет <span class="ph">[направление]</span>, очень спокойные тени, высокая детализация кожи и ткани. Палитра <span class="ph">[перечисление цветов]</span>. Снято на объектив 100 мм макро, f/2.8, минималистичная композиция, премиальная подача, акцент на текстуре кожи, ткани и линии шеи. Без лишних объектов, без перегруженности, без искусственной гладкости кожи.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[описание ткани]</b> — «светлая кремовая шёлковая ткань мягко собрана узлом у плеча»</li><li><b>[тон и характер кожи]</b> — «тёплого натурального оттенка», «с лёгким влажным сиянием»</li><li><b>[направление света]</b> — «сбоку слева», «сверху сбоку»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="5" data-type="example">Копировать</button>
+            <div>Фотореалистичный бьюти-кадр, плотный кроп на шею, ключицу и плечо женщины 28 лет. Светлая кремовая шёлковая ткань мягко собрана узлом у плеча, открывая линию шеи и ключицу. Кожа тёплого натурального оттенка, мягкие световые переходы. Фон матовый тёплый кремовый. Ощущение тактильности и деликатного ухода. Мягкий направленный свет сбоку слева, очень спокойные тени, высокая детализация кожи и ткани. Палитра тёплая бежево-кремовая. Снято на объектив 100 мм макро, f/2.8, минималистичная композиция, премиальная подача, акцент на текстуре кожи, ткани и линии шеи. Без лишних объектов, без перегруженности, без искусственной гладкости кожи.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">07</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Предметный визуал косметического продукта</div>
+          <div class="tpl-purpose">Реклама конкретного средства для ухода, демонстрация продукции, оформление карточек товаров</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="6" data-type="structure">Копировать</button>
+            <div>Фотореалистичная предметная фотография <span class="ph">[конкретный продукт]</span> для салона красоты, один объект в центре композиции, <span class="ph">[описание положения предмета]</span>. Светлый тёплый фон <span class="ph">[цвет и характер]</span>. Рядом только <span class="ph">[один или два дополнительных элемента, без перегруза]</span>. Акцент на <span class="ph">[материал, этикетка, отражения]</span>. Студийное освещение <span class="ph">[направление]</span>, плавное падение света, аккуратные тени. Палитра <span class="ph">[перечисление цветов]</span>. Ощущение чистоты, ухода и премиального качества. Снято на объектив 100 мм макро, f/5.6, средняя глубина резкости. Минималистичная композиция, без лишних предметов, без визуального шума, без чрезмерной глянцевости.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[конкретный продукт]</b> — «стеклянный флакон сыворотки тёплого янтарного цвета», «керамическая баночка крема цвета слоновой кости»</li><li><b>[описание положения]</b> — «стоит вертикально, слегка наклонён вправо», «лежит горизонтально на сложенной ткани»</li><li><b>[дополнительные элементы]</b> — «одна сложенная льняная салфетка», «одна сухая ветка эвкалипта»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="6" data-type="example">Копировать</button>
+            <div>Фотореалистичная предметная фотография стеклянного флакона сыворотки тёплого янтарного цвета для салона красоты, один объект в центре композиции, стоит вертикально, слегка наклонён вправо. Светлый тёплый фон матового кремового оттенка. Рядом только одна сложенная льняная салфетка тёплого бежевого цвета. Акцент на стекле флакона, чистой минималистичной этикетке и мягких отражениях света. Студийное освещение слева сверху, плавное падение света, аккуратные тени. Палитра тёплая бежево-янтарная. Ощущение чистоты, ухода и премиального качества. Снято на объектив 100 мм макро, f/5.6, средняя глубина резкости. Минималистичная композиция, без лишних предметов, без визуального шума, без чрезмерной глянцевости.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">08</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Атмосферный кадр интерьера салона</div>
+          <div class="tpl-purpose">Иллюстрация атмосферы пространства, фотография интерьера для главной страницы сайта</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="7" data-type="structure">Копировать</button>
+            <div>Фотореалистичная интерьерная фотография салона красоты, <span class="ph">[описание зоны салона]</span>, <span class="ph">[описание мебели и материалов]</span>. Палитра <span class="ph">[перечисление цветов]</span>. В кадре нет людей. Мягкий естественный свет <span class="ph">[направление]</span>, деликатные тени на полу и поверхностях, ощущение тёплого спокойствия. Камера на уровне <span class="ph">[высота]</span>, угол <span class="ph">[ракурс]</span>, снято на объектив 24 мм, f/4.0, средняя глубина резкости с фокусом на <span class="ph">[главный объект]</span>. Тёплая приглушённая цветокоррекция, лёгкое плёночное зерно, премиальная подача. Композиция чистая и собранная, один смысловой центр. Без перегруженности, без визуального шума, без чрезмерно яркого света.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[описание зоны салона]</b> — «зона ресепшен», «парикмахерское рабочее место», «зона ожидания клиентов»</li><li><b>[описание мебели]</b> — «тёплое деревянное рабочее место с зеркалом в тонкой латунной раме, мягкое кресло в кремовой обивке»</li><li><b>[высота]</b> — «сидящего человека», «глаз», «стола»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="7" data-type="example">Копировать</button>
+            <div>Фотореалистичная интерьерная фотография салона красоты, парикмахерское рабочее место, тёплое деревянное рабочее место с зеркалом в тонкой латунной раме, мягкое кресло в кремовой обивке, керамическая ваза с одной сухой веткой эвкалипта, аккуратно разложенные инструменты на тёплой льняной салфетке. Палитра тёплая бежево-коричневая, акценты приглушённой бронзы. В кадре нет людей. Мягкий естественный свет из окна справа, деликатные тени на полу и поверхностях, ощущение тёплого спокойствия. Камера на уровне сидящего человека, фронтальный ракурс с лёгким смещением вправо, снято на объектив 24 мм, f/4.0, средняя глубина резкости с фокусом на кресле и зеркале. Тёплая приглушённая цветокоррекция, лёгкое плёночное зерно, премиальная подача. Композиция чистая и собранная, один смысловой центр. Без перегруженности, без визуального шума, без чрезмерно яркого света.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">09</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Кадр процесса оказания услуги</div>
+          <div class="tpl-purpose">Иллюстрация работы мастера, рекламная карточка конкретной процедуры, контент для социальных сетей</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="8" data-type="structure">Копировать</button>
+            <div>Фотореалистичный рекламный кадр процесса оказания услуги в салоне красоты, <span class="ph">[конкретное действие мастера и клиента]</span>. Кадрирование <span class="ph">[тип кропа]</span>, акцент на <span class="ph">[главный объект — руки мастера, инструмент, лицо клиента]</span>. Клиент <span class="ph">[возраст, поза, выражение]</span>. Мастер показан только <span class="ph">[конкретные части тела или с конкретного ракурса]</span>. Фон <span class="ph">[цвет и характер]</span>. Мягкий рассеянный свет <span class="ph">[направление]</span>, плавные тени, без жёстких теней на лице клиента. Палитра <span class="ph">[перечисление цветов]</span>. Снято на объектив 50 мм, f/2.8, малая глубина резкости, фокус на <span class="ph">[главный объект]</span>, тёплая приглушённая цветокоррекция, плёночное зерно. Композиция собранная, премиальная подача. Без визуального шума, без перегруженного фона, без неестественной анатомии рук.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[конкретное действие]</b> — «мастер аккуратно расчёсывает влажные волосы клиентки тонкой расчёской с длинной ручкой»</li><li><b>[тип кропа]</b> — «плотный кроп на затылок и плечи», «средний план сверху»</li><li><b>[мастер показан]</b> — «руками в рукавах кремовой блузы», «силуэтом сбоку без лица»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="8" data-type="example">Копировать</button>
+            <div>Фотореалистичный рекламный кадр процесса оказания услуги в салоне красоты, мастер аккуратно расчёсывает влажные волосы клиентки тонкой расчёской с длинной ручкой. Кадрирование плотный кроп на затылок и плечи клиентки, акцент на руках мастера и текстуре волос. Клиент 30 лет, сидит ровно, голова слегка наклонена вперёд, расслабленные плечи. Мастер показан только руками в рукавах кремовой блузы. Фон матовый тёплый кремовый. Мягкий рассеянный свет сверху и слева, плавные тени, без жёстких теней на лице клиента. Палитра тёплая бежево-коричневая. Снято на объектив 50 мм, f/2.8, малая глубина резкости, фокус на руках мастера и волосах, тёплая приглушённая цветокоррекция, плёночное зерно. Композиция собранная, премиальная подача. Без визуального шума, без перегруженного фона, без неестественной анатомии рук.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">10</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Обложка для карточки услуги</div>
+          <div class="tpl-purpose">Оформление прайс-листа, меню услуг, рекламной публикации с конкретной процедурой</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="9" data-type="structure">Копировать</button>
+            <div>Фотореалистичный обложечный визуал для карточки услуги <span class="ph">[название услуги]</span> в салоне красоты, кадр построен вокруг одной символической детали: <span class="ph">[конкретный предмет или фрагмент тела, связанный с услугой]</span>. Кадрирование плотное, объект занимает центральную часть кадра. Фон <span class="ph">[цвет и характер]</span>, много свободного пространства слева или справа для последующего наложения текста. Мягкий студийный свет <span class="ph">[направление]</span>, плавные тени. Палитра <span class="ph">[перечисление цветов]</span>. Натуральная фактура материалов, без избыточной декоративности. Снято на объектив 85 мм, f/2.8, малая глубина резкости, фокус на главном объекте, тёплая приглушённая цветокоррекция, лёгкое плёночное зерно. Премиальная подача, чистая собранная композиция. Без визуального шума, без перегруженности, без неестественной анатомии.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[название услуги]</b> — «Уход за волосами», «Маникюр», «Окрашивание»</li><li><b>[символическая деталь]</b> — «длинная прядь тёмно-русых волос», «изящная кисть руки с ухоженными ногтями»</li><li><b>Свободное пространство</b> — обязательно для накладывания текста, указывайте «много свободного пространства слева»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="9" data-type="example">Копировать</button>
+            <div>Фотореалистичный обложечный визуал для карточки услуги «Уход за волосами» в салоне красоты, кадр построен вокруг одной символической детали: длинная прядь тёмно-русых волос, аккуратно лежащая на сложенной кремовой ткани. Кадрирование плотное, объект занимает центральную часть кадра. Фон матовый тёплый кремовый, много свободного пространства слева для последующего наложения текста. Мягкий студийный свет сверху и слева, плавные тени. Палитра тёплая бежево-коричневая. Натуральная фактура волос и ткани, без избыточной декоративности. Снято на объектив 85 мм, f/2.8, малая глубина резкости, фокус на текстуре волос, тёплая приглушённая цветокоррекция, лёгкое плёночное зерно. Премиальная подача, чистая собранная композиция. Без визуального шума, без перегруженности, без неестественной анатомии.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">11</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Кадр для социальных сетей с настроением</div>
+          <div class="tpl-purpose">Контент для регулярных публикаций в социальных сетях, поддержание визуальной идентичности</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="10" data-type="structure">Копировать</button>
+            <div>Фотореалистичный атмосферный кадр для социальных сетей салона красоты, формат <span class="ph">[вертикальный 9:16 или квадратный 1:1]</span>. Сюжет: <span class="ph">[конкретное описание сцены, связанной с уходом, красотой или атмосферой салона]</span>. Объект <span class="ph">[конкретное описание]</span>. В кадре чувствуется <span class="ph">[конкретное настроение: утренний покой, тёплая камерность, лёгкая женственность]</span>. Фон <span class="ph">[цвет и характер]</span>. Мягкий <span class="ph">[тип света]</span>, <span class="ph">[направление]</span>, плавные тени. Палитра <span class="ph">[перечисление цветов]</span>. Натуральная кожа и материалы, снято на объектив 50 мм, f/2.0, малая глубина резкости, фокус на главном объекте, тёплая приглушённая цветокоррекция, деликатное плёночное зерно. Композиция чистая и спокойная, один эмоциональный акцент. Без визуального шума, без перегруженности, без агрессивной стилизации.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li><b>[формат]</b> — для сторис «9:16», для ленты «1:1» или «4:5»</li><li><b>[конкретный сюжет]</b> — «женщина утром сидит у окна с чашкой кофе», «руки клиента на подлокотнике кресла во время процедуры»</li><li><b>[конкретное настроение]</b> — «утренний покой и тёплая камерность», «деликатная женственность»</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="10" data-type="example">Копировать</button>
+            <div>Фотореалистичный атмосферный кадр для социальных сетей салона красоты, формат вертикальный 9:16. Сюжет: женщина 30 лет утром сидит у окна с чашкой кофе в руках, на ней мягкий кремовый трикотажный свитер, волосы тёмно-русые, собраны в небрежный низкий пучок. Объект — лицо в три четверти и руки, обнимающие чашку. В кадре чувствуется утренний покой и тёплая камерность. Фон тёплый бежевый интерьер с мягким светом из окна. Мягкий естественный свет, направление сбоку слева, плавные тени. Палитра тёплая бежево-коричневая, акцент золотистый от света. Натуральная кожа и материалы, снято на объектив 50 мм, f/2.0, малая глубина резкости, фокус на лице и чашке, тёплая приглушённая цветокоррекция, деликатное плёночное зерно. Композиция чистая и спокойная, один эмоциональный акцент. Без визуального шума, без перегруженности, без агрессивной стилизации.</div>
+          </div>
+        </div>
+      </div>
+    </article><article class="tpl">
+      <div class="tpl-head">
+        <div class="tpl-num">12</div>
+        <div class="tpl-info">
+          <div class="tpl-title">Универсальный шаблон для адаптации</div>
+          <div class="tpl-purpose">Базовая структура, на основе которой можно собрать промт для любой нестандартной задачи</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="11" data-type="structure">Копировать</button>
+            <div>Фотореалистичная премиальная рекламная фотография для салона красоты. Главный объект — <span class="ph">[лицо / волосы / руки / продукт / шея / украшение / интерьер]</span>. Кадрирование — <span class="ph">[крупный портрет / плотный кроп / средний план / полнофигурный кадр / предметный кадр / интерьерный кадр]</span>. Объект — <span class="ph">[конкретное описание объекта: возраст, поза, действие, материал]</span>. Окружение — <span class="ph">[конкретные элементы рядом, не более двух]</span>. Фон — <span class="ph">[цвет, характер, материал]</span>. Палитра — <span class="ph">[основной цвет, поддерживающий цвет, акцент]</span>. Свет — <span class="ph">[тип, направление, характер]</span>. Тени — <span class="ph">[мягкие / контрастные / длинные]</span>. Атмосфера — <span class="ph">[спокойная / дорогая / собранная / тактильная / камерная]</span>. Кожа — натуральная с мягкой текстурой, без агрессивной ретуши. Камера — <span class="ph">[объектив, диафрагма, глубина резкости]</span>. Цветокоррекция — тёплая приглушённая, деликатное плёночное зерно. Композиция — чистая и минималистичная, один главный акцент. Ограничения — без визуального шума, без случайной декоративности, без перегруженного фона, без неестественной анатомии, без пластиковой гладкости кожи.</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul><li>Используйте этот шаблон как чек-лист — он гарантирует, что в промте будут описаны все значимые блоки</li><li>Для каждой новой сцены поля заполняются заново, а ограничения сохраняются неизменными</li><li>Это «защитная рамка» от типичных ошибок генерации</li></ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="11" data-type="example">Копировать</button>
+            <div>Заполняется по образцу шаблонов 1–11 в зависимости от конкретной задачи и сюжета.</div>
+          </div>
+        </div>
+      </div>
+    </article></div>
+      </section>
+
+      <!-- ===== ЭТАП 6 ===== -->
+      <section class="stage" id="s6" data-screen-label="06 Генерация и доработка">
+        <div class="stage-head">
+          <div class="stage-num">06<span class="slash">/</span><span class="total">07</span></div>
+          <div class="stage-meta">
+            <div class="stage-tag">Этап шестой</div>
+            <h2>Генерация, оценка и доработка</h2>
+            <p class="stage-lead">Профессиональный визуал чаще всего получается после нескольких итераций уточнений. Этот этап редко удаётся пройти с первого раза, и это нормально.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card"><div class="card-num">6.1</div><div class="card-title">Первичная генерация</div><div class="card-body">Запрос 4 вариантов одной сцены. Затем формулировка слегка меняется и запрос отправляется повторно — это даёт сравнить, как нейросеть реагирует на изменения.</div></div>
+          <div class="card"><div class="card-num">6.2</div><div class="card-title">Оценка по критериям</div><div class="card-body">Соответствие задаче, бренду, аудитории. Стилистическая цельность. Реалистичность. Чистота фона и иерархия акцентов.</div></div>
+          <div class="card"><div class="card-num">6.3</div><div class="card-title">Корректировка</div><div class="card-body">Одна правка за раз — остальное сохраняется. Это позволяет точно понять, какое изменение дало нужный эффект.</div></div>
+        </div>
+
+        <div class="sub-h">Типичные правки и формулировки</div>
+        <div class="sub-p">Что добавить в промт, если результат не нравится.</div>
+
+        <div class="fixes">
+          <div class="fix"><div class="fix-prob">Кожа выглядит пластиковой</div><div class="fix-sol">Добавить:<code>natural skin texture, visible pores, soft natural highlights, no plastic smoothness, no aggressive retouch</code></div></div>
+          <div class="fix"><div class="fix-prob">Свет слишком жёсткий</div><div class="fix-sol">Заменить на:<code>soft diffused studio lighting, single light source from the left, smooth falloff, no harsh shadows</code></div></div>
+          <div class="fix"><div class="fix-prob">Фон перегружен деталями</div><div class="fix-sol">Добавить:<code>clean solid matte background, no objects, no decorative elements</code></div></div>
+          <div class="fix"><div class="fix-prob">Поза неестественная</div><div class="fix-sol">Указать действие конкретно:<code>one hand resting calmly on the knee, the other gently touching the cheek with fingertips, no exaggerated gestures</code></div></div>
+          <div class="fix"><div class="fix-prob">Палитра не совпадает с фирменным стилем</div><div class="fix-sol">Прописать:<code>warm beige and brown palette, golden accent, no cold tones, no bright contrast</code></div></div>
+          <div class="fix"><div class="fix-prob">Анатомия рук неправильная</div><div class="fix-sol">Добавить:<code>anatomically correct hands, five fingers on each hand, natural finger placement, no extra fingers</code></div></div>
+        </div>
+
+        <div class="formula">
+          <div class="fh">Универсальная формула корректировки</div>
+          <p>«Сохрани ту же композицию и тот же объект, но сделай <span class="ph">[конкретное изменение]</span>. Все остальные параметры оставить без изменений.»</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Чек-лист перед сохранением финального кадра</h4>
+          <ul>
+            <li>Кожа выглядит натурально, без пластикового эффекта</li>
+            <li>Анатомия рук и лица корректна, нет лишних пальцев</li>
+            <li>Глаза живые, без стеклянной пустоты</li>
+            <li>Свет согласован с фоном и материалами</li>
+            <li>Палитра совпадает с фирменным стилем</li>
+            <li>В кадре есть один главный акцент</li>
+            <li>Фон чистый, без случайных предметов</li>
+            <li>Кадр читается в нужном размере (аватар, лента, баннер)</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== ЭТАП 7 ===== -->
+      <section class="stage" id="s7" data-screen-label="07 Построение системы">
+        <div class="stage-head">
+          <div class="stage-num">07<span class="slash">/</span><span class="total">07</span></div>
+          <div class="stage-meta">
+            <div class="stage-tag">Этап седьмой</div>
+            <h2>Построение системы визуальных решений</h2>
+            <p class="stage-lead">Превращение отдельных удачных кадров в воспроизводимую систему. Без этого этапа результат остаётся набором случайных красивых картинок, а не цельным визуальным языком бренда.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card"><div class="card-num">7.1</div><div class="card-title">Эталонные кадры</div><div class="card-body">Из всех изображений выбираются 3–5 наиболее точно отражающих характер бренда. Они становятся опорой всей системы.</div></div>
+          <div class="card"><div class="card-num">7.2</div><div class="card-title">Постоянные параметры</div><div class="card-body">Палитра, тип света, степень детализации кожи, характер фона, глубина резкости — то, что не меняется и формирует узнаваемость.</div></div>
+          <div class="card"><div class="card-num">7.3</div><div class="card-title">Переменные параметры</div><div class="card-body">Объект, формат, ракурс, акцентный цвет, конкретный предмет в руках — то, что даёт разнообразие в рамках системы.</div></div>
+          <div class="card"><div class="card-num">7.4</div><div class="card-title">Библиотека промтов</div><div class="card-body">Сохранение рабочих формулировок с пометками о задаче и результате. Не пишем каждый раз с нуля.</div></div>
+          <div class="card"><div class="card-num">7.5</div><div class="card-title">Проверка на носителях</div><div class="card-body">Аватар, обложка, карточка услуги, баннер, сторис, пост, печатный материал. Проверка читаемости в малых форматах.</div></div>
+          <div class="card"><div class="card-num">7.6</div><div class="card-title">Закрепление инструментов</div><div class="card-body">Какая нейросеть лучше для портретов, какая для предметов, какая для интерьеров. Краткая инструкция для дальнейшей работы.</div></div>
+        </div>
+      </section>
+
+      <!-- ===== ИТОГ ===== -->
+      <section class="final" id="final" data-screen-label="Итог">
+        <div class="final-l">
+          <div class="ftag">Итог алгоритма</div>
+          <h3>Воспроизводимая <em>система,</em><br>а не случайный кадр.</h3>
+          <p>Эталонные кадры, библиотека шаблонных промтов, рекомендации по выбору инструментов, перечень постоянных и переменных параметров, ограничения и критерии качества.</p>
+        </div>
+        <div class="final-r">
+          <div class="it"><div class="n">01</div><div class="t">Эталонные кадры — 3–5 опорных изображений, отражающих характер бренда</div></div>
+          <div class="it"><div class="n">02</div><div class="t">Библиотека шаблонных промтов с пометками о задаче и результате</div></div>
+          <div class="it"><div class="n">03</div><div class="t">Закрепление инструментов: какая нейросеть для какой задачи</div></div>
+          <div class="it"><div class="n">04</div><div class="t">Постоянные и переменные параметры визуального языка</div></div>
+          <div class="it"><div class="n">05</div><div class="t">Критерии качества и список ограничений</div></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div>
+      <div class="b">Алгоритм формирования фирменного стиля салона красоты</div>
+      Алгоритм построен на основе официальных руководств: OpenAI Cookbook (gpt-image-2 prompting guide),<br>
+      Google Vertex AI Imagen Documentation, Leonardo.AI Effective Prompts Guide.<br>
+      Цены на нейросети актуальны на 2026 год и могут изменяться.
+    </div>
+    <div style="text-align:right;">
+      Методическое руководство<br>2026 / 7 этапов / 12 шаблонов
+    </div>
+  </footer>
+
+</div>
+</div>
+
+<script src="data/templates.js"></script>
+<script>
+  // === Render templates ===
+  const templates = window.PROMPT_TEMPLATES || [];
+  const wrap = document.getElementById('templates');
+
+  function highlight(text) {
+    return text.replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>');
+  }
+
+  templates.forEach((t, idx) => {
+    const el = document.createElement('article');
+    el.className = 'tpl';
+    el.innerHTML = `
+      <div class="tpl-head">
+        <div class="tpl-num">${t.num}</div>
+        <div class="tpl-info">
+          <div class="tpl-title">${t.title}</div>
+          <div class="tpl-purpose">${t.purpose}</div>
+        </div>
+        <div class="tpl-toggle"></div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-section">
+          <h5>Структура шаблона</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="${idx}" data-type="structure">Копировать</button>
+            <div>${highlight(t.structure)}</div>
+          </div>
+        </div>
+        <div class="tpl-section">
+          <h5>Подсказки по заполнению полей</h5>
+          <div class="hints"><ul>${t.hints.map(h => `<li>${h}</li>`).join('')}</ul></div>
+        </div>
+        <div class="tpl-section">
+          <h5>Готовый пример</h5>
+          <div class="prompt-box">
+            <button class="copy-btn" data-idx="${idx}" data-type="example">Копировать</button>
+            <div>${t.example}</div>
+          </div>
+        </div>
+      </div>
+    `;
+    wrap.appendChild(el);
+  });
+
+  // Toggle template
+  wrap.addEventListener('click', (e) => {
+    const head = e.target.closest('.tpl-head');
+    if (head && !e.target.closest('.copy-btn')) {
+      head.parentElement.classList.toggle('open');
+    }
+    const btn = e.target.closest('.copy-btn');
+    if (btn) {
+      e.stopPropagation();
+      const t = templates[+btn.dataset.idx];
+      const text = btn.dataset.type === 'structure' ? t.structure : t.example;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Скопировано';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Копировать'; btn.classList.remove('copied'); }, 1600);
+      });
+    }
+  });
+
+  // === AI Tabs ===
+  const tabs = document.querySelectorAll('#aiTabs .ai-tab');
+  const aiCards = document.querySelectorAll('#aiGrid .ai-card');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const f = t.dataset.filter;
+    aiCards.forEach(c => {
+      c.classList.toggle('show', f === 'all' || c.dataset.cat === f);
+    });
+  }));
+
+  // === Scroll spy + progress ===
+  const sections = ['s1','s2','s3','s4','s5','s6','s7'].map(id => document.getElementById(id));
+  const sideLinks = document.querySelectorAll('#sideList a');
+  const pfill = document.getElementById('pfill');
+  const pn = document.getElementById('pn');
+
+  function updateScrollSpy() {
+    const offset = window.scrollY + 120;
+    let active = 0;
+    sections.forEach((s, i) => { if (s && s.offsetTop <= offset) active = i; });
+    sideLinks.forEach((a, i) => a.classList.toggle('active', i === active));
+    const pct = ((active + 1) / sections.length) * 100;
+    pfill.style.width = pct + '%';
+    pn.textContent = `Этап ${String(active + 1).padStart(2, '0')} / 07`;
+  }
+  window.addEventListener('scroll', updateScrollSpy, { passive: true });
+  updateScrollSpy();
+</script>
+
+
+
+</body></html>
